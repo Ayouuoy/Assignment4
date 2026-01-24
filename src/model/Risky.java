@@ -1,3 +1,5 @@
+package model;
+
 public interface Risky {
-    int getRiskLevel();
+    int calculateRisk();
 }

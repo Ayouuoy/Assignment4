@@ -1,22 +1,35 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Mission extends BaseEntity {
-    private String status;
 
-    private List<Employee> crew;
-    private List<ScrapItem> scrapItems;
+    private Planet planet;
+    private List<SalvageItem> items = new ArrayList<>();
+    private boolean active;
 
-    public Mission(int id, String name, String status, List<Employee> crew, List<ScrapItem> scrapItems) {
+    public Mission(int id, String name, Planet planet) {
         super(id, name);
-        this.status = status;
-        this.crew = crew;
-        this.scrapItems = scrapItems;
+        this.planet = planet;
+        this.active = true;
+    }
+
+    public void addItem(SalvageItem item) {
+        items.add(item);
+    }
+
+    public double getTotalValue() {
+        return items.stream().mapToDouble(SalvageItem::getValue).sum();
     }
 
     @Override
     public String getEntityType() {
-        return "MISSION";
+        return "Mission";
     }
+
     @Override
-    public boolean isActive() {
-        return "ACTIVE".equals(status);
+    public boolean isValid() {
+        return planet != null;
     }
 }
